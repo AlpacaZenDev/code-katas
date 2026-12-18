@@ -76,9 +76,13 @@ SELECT c.customer_id, c.contact_name, c.region FROM customers c WHERE c.region I
 /* Tabla: products */
 
 -- 16. Mostrar productos cuyo precio esté entre 15 y 40.
--- 17. Buscar productos cuyo nombre comience con C.
--- 18. Mostrar productos cuyo nombre no contenga la palabra Chocolate.
+SELECT p.product_id, p.product_name, p.unit_price FROM products p WHERE p.unit_price BETWEEN 15 AND 40 ORDER BY p.unit_price;
 
+-- 17. Buscar productos cuyo nombre comience con C.
+SELECT p.product_id, p.product_name FROM products p WHERE p.product_name LIKE 'C%';
+
+-- 18. Mostrar productos cuyo nombre no contenga la palabra Chocolate.
+SELECT p.product_id, p.product_name FROM products p WHERE p.product_name NOT LIKE 'Chocolate';
 
 /* ============================================================
    GRUPO 4. ORDER BY Y LIMIT
@@ -86,7 +90,11 @@ SELECT c.customer_id, c.contact_name, c.region FROM customers c WHERE c.region I
    ============================================================ */
 
 -- 19. Mostrar los cinco productos más baratos.
+SELECT p.product_id, p.product_name, p.unit_price FROM products p ORDER BY p.unit_price LIMIT 5;
+
 -- 20. Mostrar los cinco productos con mayor cantidad de unidades en stock.
+
+
 -- 21. Mostrar los productos ordenados primero por categoría y luego por precio descendente.
 
 /* Tabla: orders */
