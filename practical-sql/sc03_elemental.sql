@@ -20,15 +20,17 @@ SELECT c.customer_id, c.company_name, c.country FROM customers c;
 
 -- 2. Mostrar los diferentes países registrados en customers, sin repetirlos.
 SELECT DISTINCT(c.country) FROM customers c ORDER BY c.country ASC;
+SELECT DISTINCT c.country FROM customers c ORDER BY c.country; -- Esta es la manera correcta de escribirlo
 
 -- 3. Mostrar los diferentes países y ciudades registrados.
-SELECT DISTINCT(c.city), c.country FROM customers c ORDER BY c.country, c.city;
+SELECT DISTINCT c.city, c.country FROM customers c ORDER BY c.country, c.city;
 
 -- 4. Mostrar el nombre de empresa utilizando el alias cliente.
 SELECT c.company_name AS "Cliente" FROM customers c ORDER BY c.company_name;
 
 -- 5. Mostrar los clientes cuyo contacto tenga el cargo Owner.
 SELECT c.company_name AS "Cliente" FROM customers c WHERE c.contact_title LIKE 'Owner';
+SELECT c.customer_id AS "Cliente" FROM customers c WHERE c.contact_title = 'Owner' -- Solución recomendada
 
 
 /* ============================================================
@@ -43,17 +45,18 @@ SELECT p.product_id, p.product_name, p.unit_price FROM products p WHERE p.unit_p
 SELECT p.product_id, p.product_name, p.unit_price, p.units_in_stock FROM products p WHERE p.unit_price < 20 AND p.units_in_stock > 10;
 
 -- 8. Mostrar productos cuyo precio sea inferior a 15 o superior a 80.
-SELECT * FROM products p WHERE p.unit_price < 15 OR p.unit_price > 80;
+SELECT p.product_id, p.product_name, p.unit_price FROM products p WHERE p.unit_price < 15 OR p.unit_price > 80;
 
 -- 9. Buscar productos que no pertenezcan a la categoría 1.
 SELECT p.product_id, p.product_name, p.category_id FROM products p WHERE p.category_id <> 1;
 
 -- 10. Mostrar productos cuyo proveedor (supplier_id) sea 1, 2 o 3.
-SELECT p.product_id, p.product_name, p.supplier_id FROM products p WHERE p.supplier_id IN(1, 2, 3);
+SELECT p.product_id, p.product_name, p.supplier_id FROM products p WHERE p.supplier_id IN (1, 2, 3); -- Un espacio entre IN y el paréntesis mejora la legibilidad
 
 -- 11. Mostrar productos que no estén descontinuados.
-SELECT p.product_id, p.product_name, p.discontinued FROM products p WHERE p.discontinued IN (0);
+SELECT p.product_id, p.product_name, p.discontinued FROM products p WHERE p.discontinued IN (0); -- Válido, pero mejor usar igualdad simple.
 -- SELECT * FROM products p WHERE p.discontinued LIKE '0'; -- por qué no puedo usar like? → LIKE es sólo para comparar textos.
+SELECT p.product_id, p.product_name, p.discontinued FROM products p WHERE p.discontinued = '0'; -- Cuando se compara un solo valor, usar igualdad simple es más claro que IN (0);
 
 
 /* ============================================================
@@ -93,15 +96,18 @@ SELECT p.product_id, p.product_name FROM products p WHERE p.product_name NOT LIK
 SELECT p.product_id, p.product_name, p.unit_price FROM products p ORDER BY p.unit_price LIMIT 5;
 
 -- 20. Mostrar los cinco productos con mayor cantidad de unidades en stock.
-
+SELECT p.product_id, p.product_name, p.units_in_stock  FROM products p ORDER BY p.units_in_stock DESC LIMIT 5;
 
 -- 21. Mostrar los productos ordenados primero por categoría y luego por precio descendente.
+SELECT p.product_id, p.product_name, p.category_id, p.unit_price FROM products p ORDER BY p.category_id, p.unit_price DESC;
 
 /* Tabla: orders */
 
 -- 22. Mostrar los diez pedidos más recientes.
--- 23. Mostrar los pedidos ordenados por país de destino (ship_country)
---     y fecha de pedido descendente.
+SELECT o.order_id, o.customer_id, o.order_date FROM orders o ORDER BY o.order_date DESC LIMIT 10;
+
+-- 23. Mostrar los pedidos ordenados por país de destino (ship_country) y fecha de pedido descendente.
+SELECT o.order_id, o.customer_id, o.employee_id, o.ship_country, o.order_date FROM orders o ORDER BY o.ship_country, o.order_date DESC;
 
 
 /* ============================================================
